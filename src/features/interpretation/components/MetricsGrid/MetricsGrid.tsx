@@ -34,7 +34,7 @@ export const MetricsGrid = reatomComponent<MetricsGridProps>(
           </HintLabel>
         </span>
         <span className={cnMetricsGrid('Role')}>
-          <HintLabel hint="Strong: the metric earned (almost) its full points. Weak: it lost points. Neutral: no data.">
+          <HintLabel hint="Strong: the metric earned (almost) its full points. Weak: it lost points, including a metric with no data, which is counted as the worst case.">
             Role
           </HintLabel>
         </span>
@@ -42,7 +42,7 @@ export const MetricsGrid = reatomComponent<MetricsGridProps>(
       {metrics.map((metric) => (
         <div
           key={metric.key}
-          className={cnMetricsGrid('Row', { noData: metric.normalized_value === null })}
+          className={cnMetricsGrid('Row', { noData: metric.raw_value === null })}
         >
           <span>{metric.label || metric.key}</span>
           <span className={cnMetricsGrid('Value')}>

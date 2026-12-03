@@ -46,7 +46,8 @@ export type AspectInterpretation = {
   loss_share: number;
   explanation: string;
   top_metrics: MetricInfo[];
-  // Every metric of the aspect: strengths, then weaknesses, then metrics without data.
+  // Every metric of the aspect: strengths, then weaknesses. A metric without data
+  // has a null raw_value and is counted as a weakness (worst case).
   metrics: MetricInfo[];
 };
 
